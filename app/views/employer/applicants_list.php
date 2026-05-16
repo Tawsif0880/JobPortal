@@ -29,7 +29,13 @@ $statuses = ['submitted','reviewed','shortlisted','interview','rejected','withdr
           <tr>
             <td>
               <div class="row" style="gap:10px">
-                <div class="av"><?= htmlspecialchars(initials($a['seeker_name'])) ?></div>
+                <div class="av" style="<?= !empty($a['seeker_pic']) ? 'padding:0;overflow:hidden' : '' ?>">
+                  <?php if (!empty($a['seeker_pic'])): ?>
+                    <img src="<?= base_url('public/uploads/profile_pics/' . $a['seeker_pic']) ?>" alt="" style="width:100%;height:100%;object-fit:cover">
+                  <?php else: ?>
+                    <?= htmlspecialchars(initials($a['seeker_name'])) ?>
+                  <?php endif; ?>
+                </div>
                 <div>
                   <div style="font-weight:500"><?= htmlspecialchars($a['seeker_name']) ?></div>
                   <div class="muted" style="font-size:11.5px"><?= htmlspecialchars($a['seeker_email'] ?? '') ?></div>

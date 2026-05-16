@@ -13,7 +13,13 @@ require BASE_PATH . '/app/views/layouts/header.php';
   <div class="col" style="gap:16px">
     <div class="card">
       <div class="row" style="gap:16px;margin-bottom:14px">
-        <div class="av xl"><?= htmlspecialchars(initials($seeker['name'])) ?></div>
+        <div class="av xl" style="<?= !empty($seeker['profile_pic']) ? 'padding:0;overflow:hidden' : '' ?>">
+          <?php if (!empty($seeker['profile_pic'])): ?>
+            <img src="<?= base_url('public/uploads/profile_pics/' . $seeker['profile_pic']) ?>" alt="" style="width:100%;height:100%;object-fit:cover">
+          <?php else: ?>
+            <?= htmlspecialchars(initials($seeker['name'])) ?>
+          <?php endif; ?>
+        </div>
         <div>
           <h2 style="font-size:20px;font-weight:500;margin:0 0 4px"><?= htmlspecialchars($seeker['name']) ?></h2>
           <div class="muted"><?= htmlspecialchars($seeker['headline'] ?? '') ?></div>
@@ -47,7 +53,7 @@ require BASE_PATH . '/app/views/layouts/header.php';
       <?php foreach ([
         'Experience'   => $seeker['years_experience'] ? $seeker['years_experience'] . ' yrs' : '—',
         'Education'    => $seeker['education_level'] ?? '—',
-        'Expected (₦)' => $seeker['expected_salary'] ? '₦' . number_format((float)$seeker['expected_salary']) : '—',
+        'Expected (৳)' => $seeker['expected_salary'] ? '৳' . number_format((float)$seeker['expected_salary']) : '—',
         'Location'     => $seeker['preferred_location'] ?? '—',
       ] as $lbl => $val): ?>
         <div class="row" style="justify-content:space-between;font-size:12.5px;margin-bottom:8px">

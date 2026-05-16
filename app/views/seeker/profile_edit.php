@@ -47,11 +47,11 @@ $p = $profile ?? [];
           </select>
         </div>
         <div class="field">
-          <label>Current salary (₦)</label>
-          <input class="input" type="number" name="current_salary" value="<?= htmlspecialchars($p['current_salary'] ?? '') ?>" placeholder="e.g. 8000000">
+          <label>Current salary (৳)</label>
+          <input class="input" type="number" name="current_salary" value="<?= htmlspecialchars($p['current_salary'] ?? '') ?>" placeholder="e.g. 80000">
         </div>
         <div class="field">
-          <label>Expected salary (₦)</label>
+          <label>Expected salary (৳)</label>
           <input class="input" type="number" name="expected_salary" value="<?= htmlspecialchars($p['expected_salary'] ?? '') ?>" placeholder="e.g. 12000000">
         </div>
         <div class="field" style="grid-column:1/-1">

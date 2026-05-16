@@ -16,7 +16,13 @@ require BASE_PATH . '/app/views/layouts/header.php';
   <div class="col" style="gap:16px">
     <div class="card">
       <div class="row" style="gap:16px;margin-bottom:14px">
-        <div class="av xl"><?= htmlspecialchars(initials($app['seeker_name'])) ?></div>
+        <div class="av xl" style="<?= !empty($app['seeker_pic']) ? 'padding:0;overflow:hidden' : '' ?>">
+          <?php if (!empty($app['seeker_pic'])): ?>
+            <img src="<?= base_url('public/uploads/profile_pics/' . $app['seeker_pic']) ?>" alt="" style="width:100%;height:100%;object-fit:cover">
+          <?php else: ?>
+            <?= htmlspecialchars(initials($app['seeker_name'])) ?>
+          <?php endif; ?>
+        </div>
         <div>
           <h2 style="font-size:20px;font-weight:500;margin:0 0 4px"><?= htmlspecialchars($app['seeker_name']) ?></h2>
           <div class="muted"><?= htmlspecialchars($app['headline'] ?? '') ?></div>
@@ -61,7 +67,7 @@ require BASE_PATH . '/app/views/layouts/header.php';
         'Status'       => ucfirst($app['status']),
         'Experience'   => $app['years_experience'] ? $app['years_experience'] . ' yrs' : '—',
         'Education'    => $app['education_level'] ?? '—',
-        'Expected (₦)' => $app['expected_salary'] ? '₦' . number_format((float)$app['expected_salary']) : '—',
+        'Expected (৳)' => $app['expected_salary'] ? '৳' . number_format((float)$app['expected_salary']) : '—',
         'Location'     => $app['preferred_location'] ?? '—',
       ] as $lbl => $val): ?>
         <div class="row" style="justify-content:space-between;font-size:12.5px;margin-bottom:8px">

@@ -23,7 +23,7 @@ class SeekerProfile extends Model {
                years_experience=VALUES(years_experience), education_level=VALUES(education_level),
                current_salary=VALUES(current_salary), expected_salary=VALUES(expected_salary),
                preferred_location=VALUES(preferred_location)',
-            'isssiidds',
+            'isssisdds',
             [
                 $userId,
                 $d['headline']          ?? null,
@@ -47,7 +47,7 @@ class SeekerProfile extends Model {
 
     /** Search seekers by keyword/skills/location/experience for recruiter use */
     public function search(array $f): array {
-        $sql    = 'SELECT sp.*, u.name, u.email, u.id AS user_id
+        $sql    = 'SELECT sp.*, u.name, u.email, u.profile_pic, u.id AS user_id
                    FROM seeker_profiles sp
                    JOIN users u ON u.id = sp.user_id
                    WHERE u.is_active = 1';

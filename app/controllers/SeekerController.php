@@ -65,8 +65,14 @@ class SeekerController extends Controller {
                 }
             }
 
-            if (empty($errors)) {
+            // Only save text fields when the main profile form was submitted
+            // (the sidebar photo-only form does not include 'headline', so we
+            // guard here to prevent it from overwriting profile text with blanks).
+            if (empty($errors) && isset($_POST['headline'])) {
                 (new SeekerProfile())->upsert($userId, $d);
+            }
+
+            if (empty($errors)) {
                 $profile = (new SeekerProfile())->findByUser($userId);
                 $_SESSION['name'] = $profile['name'] ?? $_SESSION['name'];
                 $success = 'Profile updated successfully.';
@@ -245,25 +251,54 @@ class SeekerController extends Controller {
         $this->requireRole('seeker');
         $userId   = $_SESSION['user_id'];
         $msgModel = new Message();
-        $outreach = (new RecruiterOutreach())->findForSeeker($userId);
+        $outreachModel = new RecruiterOutreach();
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $recipientId   = (int)($_POST['recipient_id']   ?? 0);
             $body          = trim($_POST['body'] ?? '');
             $applicationId = (int)($_POST['application_id'] ?? 0) ?: null;
+            $outreachId    = (int)($_POST['outreach_id']    ?? 0);
             if ($body && $recipientId) {
                 $msgModel->send($userId, $recipientId, $body, $applicationId);
-            }
-        }
-
-        // Mark outreach as read
-        foreach ($outreach as $o) {
-            if ($o['status'] === 'sent') {
-                (new RecruiterOutreach())->markRead($o['id'], $userId);
+                if ($outreachId) {
+                    $outreachModel->markResponded($outreachId, $userId);
+                }
+                $this->redirect('seeker/messages?with=' . $recipientId);
+                return;
             }
         }
 
         $conversations = $msgModel->conversations($userId);
-        $this->render('seeker/messages', compact('conversations', 'outreach'));
+        $outreach      = $outreachModel->findForSeeker($userId);
+
+        // Mark all unread outreach as read
+        foreach ($outreach as $o) {
+            if ($o['status'] === 'sent') {
+                $outreachModel->markRead($o['id'], $userId);
+            }
+        }
+
+        $withId       = (int)($_GET['with'] ?? 0);
+        $activeThread = null;
+        $messages     = [];
+
+        if ($withId) {
+            $msgModel->markRead($userId, $withId);
+            $messages = $msgModel->thread($userId, $withId);
+            foreach ($conversations as $c) {
+                if ((int)$c['other_id'] === $withId) {
+                    $activeThread = $c;
+                    break;
+                }
+            }
+            if (!$activeThread) {
+                $u = (new User())->findById($withId);
+                if ($u) {
+                    $activeThread = ['other_id' => $withId, 'other_name' => $u['name'], 'other_email' => $u['email']];
+                }
+            }
+        }
+
+        $this->render('seeker/messages', compact('conversations', 'outreach', 'activeThread', 'messages', 'withId'));
     }
 }

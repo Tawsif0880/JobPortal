@@ -39,7 +39,7 @@ class Application extends Model {
 
     public function findByJob(int $jobId): array {
         return $this->rows(
-            'SELECT a.*, u.name AS seeker_name, u.email AS seeker_email,
+            'SELECT a.*, u.name AS seeker_name, u.email AS seeker_email, u.profile_pic AS seeker_pic,
                     sp.headline, sp.skills, sp.years_experience, sp.expected_salary
              FROM applications a
              JOIN users u ON u.id = a.seeker_id
@@ -53,6 +53,7 @@ class Application extends Model {
     public function findById(int $id): ?array {
         return $this->row(
             'SELECT a.*, u.name AS seeker_name, u.email AS seeker_email, u.phone AS seeker_phone,
+                    u.profile_pic AS seeker_pic,
                     sp.headline, sp.summary, sp.skills, sp.years_experience, sp.education_level,
                     sp.expected_salary, sp.preferred_location, sp.resume_path AS profile_resume,
                     j.title AS job_title, ep.company_name
@@ -67,7 +68,8 @@ class Application extends Model {
     }
 
     public function findByEmployer(int $employerId, string $status = ''): array {
-        $sql = 'SELECT a.*, j.title AS job_title, u.name AS seeker_name, u.email AS seeker_email
+        $sql = 'SELECT a.*, j.title AS job_title, u.name AS seeker_name, u.email AS seeker_email,
+                       u.profile_pic AS seeker_pic
                 FROM applications a
                 JOIN jobs j ON j.id = a.job_id
                 JOIN users u ON u.id = a.seeker_id
@@ -85,7 +87,7 @@ class Application extends Model {
 
     public function shortlistedByEmployer(int $employerId, ?int $jobId = null): array {
         $sql    = 'SELECT a.*, j.title AS job_title, u.name AS seeker_name, u.email AS seeker_email,
-                          sp.skills, sp.years_experience, sp.expected_salary
+                          u.profile_pic AS seeker_pic, sp.skills, sp.years_experience, sp.expected_salary
                    FROM applications a
                    JOIN jobs j ON j.id = a.job_id
                    JOIN users u ON u.id = a.seeker_id
