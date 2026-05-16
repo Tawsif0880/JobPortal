@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>JobPortal · All pages</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    html, body { margin: 0; height: 100%; background: #f0eee9; font-family: 'Geist', system-ui, sans-serif; }
+    /* Each artboard hosts the JobPortal shell — fill the artboard */
+    .dc-artboard-content > .jp,
+    .dc-artboard-content > .jp-app { width: 100%; height: 100%; }
+  </style>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <script type="text/babel" src="shared.jsx"></script>
+  <script type="text/babel" src="pages/auth.jsx"></script>
+  <script type="text/babel" src="pages/seeker.jsx"></script>
+  <script type="text/babel" src="pages/employer.jsx"></script>
+  <script type="text/babel" src="pages/recruiter.jsx"></script>
+  <script type="text/babel" src="pages/admin.jsx"></script>
+
+  <script type="text/babel" data-presets="react">
+    const W = 1280;
+    const H = 820;
+
+    function App() {
+      return (
+        <DesignCanvas
+          title="JobPortal · All pages"
+          subtitle="36 hi-fi mockups covering 4 roles. Plain-CSS / PHP capstone."
+        >
+          <DCSection id="auth" title="Auth" subtitle="Shared by all roles. Role selector at register chooses the post-login redirect.">
+            <DCArtboard id="auth-login"    label="01 · Login"    width={W} height={H}><AuthLogin /></DCArtboard>
+            <DCArtboard id="auth-register" label="02 · Register" width={W} height={H}><AuthRegister /></DCArtboard>
+          </DCSection>
+
+          <DCSection id="seeker" title="Job Seeker · 8 pages" subtitle="Apply, track, save, alert, message. AJAX filter on Browse Jobs.">
+            <DCArtboard id="s-dash"    label="01 · Dashboard"     width={W} height={H}><SeekerDashboard /></DCArtboard>
+            <DCArtboard id="s-browse"  label="02 · Browse jobs · AJAX filter" width={W} height={H}><SeekerJobsBrowse /></DCArtboard>
+            <DCArtboard id="s-detail"  label="03 · Job detail"    width={W} height={H}><SeekerJobDetail /></DCArtboard>
+            <DCArtboard id="s-apps"    label="04 · Applications"  width={W} height={H}><SeekerApplications /></DCArtboard>
+            <DCArtboard id="s-saved"   label="05 · Saved jobs"    width={W} height={H}><SeekerBookmarks /></DCArtboard>
+            <DCArtboard id="s-alerts"  label="06 · Alerts"        width={W} height={H}><SeekerAlerts /></DCArtboard>
+            <DCArtboard id="s-msgs"    label="07 · Messages"      width={W} height={H}><SeekerMessages /></DCArtboard>
+            <DCArtboard id="s-prof"    label="08 · Profile edit"  width={W} height={H}><SeekerProfileEdit /></DCArtboard>
+          </DCSection>
+
+          <DCSection id="employer" title="Employer · 9 pages" subtitle="Post, manage applicants, shortlist, analyze. AJAX status toggle + applicant status update.">
+            <DCArtboard id="e-dash"   label="01 · Dashboard"    width={W} height={H}><EmployerDashboard /></DCArtboard>
+            <DCArtboard id="e-jobs"   label="02 · Jobs list · AJAX status toggle" width={W} height={H}><EmployerJobsList /></DCArtboard>
+            <DCArtboard id="e-form"   label="03 · Job form"     width={W} height={H}><EmployerJobForm /></DCArtboard>
+            <DCArtboard id="e-apps"   label="04 · Applicants · AJAX status update" width={W} height={H}><EmployerApplicants /></DCArtboard>
+            <DCArtboard id="e-aview"  label="05 · Applicant view" width={W} height={H}><EmployerApplicantView /></DCArtboard>
+            <DCArtboard id="e-short"  label="06 · Shortlisted"  width={W} height={H}><EmployerShortlisted /></DCArtboard>
+            <DCArtboard id="e-anal"   label="07 · Analytics"    width={W} height={H}><EmployerAnalytics /></DCArtboard>
+            <DCArtboard id="e-msgs"   label="08 · Messages"     width={W} height={H}><EmployerMessages /></DCArtboard>
+            <DCArtboard id="e-prof"   label="09 · Company profile" width={W} height={H}><EmployerProfileEdit /></DCArtboard>
+          </DCSection>
+
+          <DCSection id="recruiter" title="Recruiter · 9 pages" subtitle="Clients, jobs on behalf, AJAX candidate search, outreach, pipeline.">
+            <DCArtboard id="r-dash"   label="01 · Dashboard"     width={W} height={H}><RecruiterDashboard /></DCArtboard>
+            <DCArtboard id="r-clients" label="02 · Clients"      width={W} height={H}><RecruiterClients /></DCArtboard>
+            <DCArtboard id="r-jobs"   label="03 · Jobs"          width={W} height={H}><RecruiterJobsList /></DCArtboard>
+            <DCArtboard id="r-form"   label="04 · Job form"      width={W} height={H}><RecruiterJobForm /></DCArtboard>
+            <DCArtboard id="r-search" label="05 · Candidate search · AJAX" width={W} height={H}><RecruiterCandidateSearch /></DCArtboard>
+            <DCArtboard id="r-out"    label="06 · Outreach"      width={W} height={H}><RecruiterOutreach /></DCArtboard>
+            <DCArtboard id="r-pipe"   label="07 · Pipeline"      width={W} height={H}><RecruiterPipeline /></DCArtboard>
+            <DCArtboard id="r-anal"   label="08 · Analytics"     width={W} height={H}><RecruiterAnalytics /></DCArtboard>
+            <DCArtboard id="r-prof"   label="09 · Agency profile" width={W} height={H}><RecruiterProfileEdit /></DCArtboard>
+          </DCSection>
+
+          <DCSection id="admin" title="Admin · 8 pages" subtitle="Approve, manage, moderate, analyze. AJAX featured-toggle on the jobs table.">
+            <DCArtboard id="a-dash"   label="01 · Dashboard"   width={W} height={H}><AdminDashboard /></DCArtboard>
+            <DCArtboard id="a-emp"    label="02 · Employers"   width={W} height={H}><AdminEmployers /></DCArtboard>
+            <DCArtboard id="a-rec"    label="03 · Recruiters"  width={W} height={H}><AdminRecruiters /></DCArtboard>
+            <DCArtboard id="a-seek"   label="04 · Seekers"     width={W} height={H}><AdminSeekers /></DCArtboard>
+            <DCArtboard id="a-cat"    label="05 · Categories"  width={W} height={H}><AdminCategories /></DCArtboard>
+            <DCArtboard id="a-jobs"   label="06 · Jobs · AJAX featured toggle" width={W} height={H}><AdminJobs /></DCArtboard>
+            <DCArtboard id="a-comp"   label="07 · Complaints"  width={W} height={H}><AdminComplaints /></DCArtboard>
+            <DCArtboard id="a-anal"   label="08 · Analytics"   width={W} height={H}><AdminAnalytics /></DCArtboard>
+          </DCSection>
+        </DesignCanvas>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

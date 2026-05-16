@@ -1,0 +1,2 @@
+-- Seed admin user — run setup.php instead, which generates the hash correctly.
+-- This file is a placeholder; the actual insert is done by setup.php.
