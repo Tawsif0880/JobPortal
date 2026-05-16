@@ -140,7 +140,7 @@ class Job extends Model {
                                benefits, salary_min, salary_max, location, job_type, experience_level,
                                deadline, status)
              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-            'iiissssddssss',
+            'iiissssddsssss',
             [
                 $d['employer_id'], $d['recruiter_id'] ?? null, $d['category_id'], $d['title'],
                 $d['description'] ?? '', $d['requirements'] ?? '', $d['benefits'] ?? '',

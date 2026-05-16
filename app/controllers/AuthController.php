@@ -11,8 +11,27 @@ class AuthController extends Controller {
 
         // Already logged in
         if (isset($_SESSION['user_id'])) {
-            $this->redirectByRole($_SESSION['role']);
-            return;
+            $validRoles = ['seeker', 'employer', 'recruiter', 'admin'];
+            if (!in_array($_SESSION['role'] ?? '', $validRoles)) {
+                // Corrupt/stale session with an unrecognised role — clear it to
+                // avoid an infinite redirect loop and let the user log in fresh.
+                session_unset();
+                session_destroy();
+                session_start();
+            } else {
+                // Re-check DB for employer/recruiter with stale unverified session
+                if (in_array($_SESSION['role'], ['employer', 'recruiter']) && empty($_SESSION['is_verified'])) {
+                    $fresh = (new User())->findById((int)$_SESSION['user_id']);
+                    if ($fresh && $fresh['is_verified']) {
+                        $_SESSION['is_verified'] = 1;
+                    } else {
+                        $this->redirect('auth/pending');
+                        return;
+                    }
+                }
+                $this->redirectByRole($_SESSION['role']);
+                return;
+            }
         }
 
         $errors = [];
@@ -60,8 +79,24 @@ class AuthController extends Controller {
         if (session_status() === PHP_SESSION_NONE) session_start();
 
         if (isset($_SESSION['user_id'])) {
-            $this->redirectByRole($_SESSION['role']);
-            return;
+            $validRoles = ['seeker', 'employer', 'recruiter', 'admin'];
+            if (!in_array($_SESSION['role'] ?? '', $validRoles)) {
+                session_unset();
+                session_destroy();
+                session_start();
+            } else {
+                if (in_array($_SESSION['role'], ['employer', 'recruiter']) && empty($_SESSION['is_verified'])) {
+                    $fresh = (new User())->findById((int)$_SESSION['user_id']);
+                    if ($fresh && $fresh['is_verified']) {
+                        $_SESSION['is_verified'] = 1;
+                    } else {
+                        $this->redirect('auth/pending');
+                        return;
+                    }
+                }
+                $this->redirectByRole($_SESSION['role']);
+                return;
+            }
         }
 
         $errors = [];

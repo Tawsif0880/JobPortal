@@ -26,6 +26,7 @@ spl_autoload_register(function (string $class): void {
 });
 
 require_once BASE_PATH . '/config/db.php';
+require_once BASE_PATH . '/app/views/layouts/icons.php';
 
 if (session_status() === PHP_SESSION_NONE) session_start();
 

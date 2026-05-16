@@ -15,7 +15,7 @@ class User extends Model {
         return $this->insert(
             'INSERT INTO users (name, email, password_hash, phone, role, is_active, is_verified)
              VALUES (?, ?, ?, ?, ?, 1, ?)',
-            'ssssis',
+            'sssssi',
             [
                 $data['name'],
                 $data['email'],
