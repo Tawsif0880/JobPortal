@@ -13,29 +13,46 @@ class SeekerProfile extends Model {
     }
 
     public function upsert(int $userId, array $d): void {
-        $this->execute(
-            'INSERT INTO seeker_profiles
-               (user_id, headline, summary, skills, years_experience, education_level,
-                current_salary, expected_salary, preferred_location)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-             ON DUPLICATE KEY UPDATE
-               headline=VALUES(headline), summary=VALUES(summary), skills=VALUES(skills),
-               years_experience=VALUES(years_experience), education_level=VALUES(education_level),
-               current_salary=VALUES(current_salary), expected_salary=VALUES(expected_salary),
-               preferred_location=VALUES(preferred_location)',
-            'isssisdds',
-            [
-                $userId,
-                $d['headline']          ?? null,
-                $d['summary']           ?? null,
-                $d['skills']            ?? null,
-                $d['years_experience']  ?? null,
-                $d['education_level']   ?? null,
-                $d['current_salary']    ?? null,
-                $d['expected_salary']   ?? null,
-                $d['preferred_location'] ?? null,
-            ]
-        );
+        $exists = (int)$this->scalar('SELECT COUNT(*) FROM seeker_profiles WHERE user_id = ?', 'i', [$userId]);
+        if ($exists) {
+            $this->execute(
+                'UPDATE seeker_profiles SET
+                   headline=?, summary=?, skills=?, years_experience=?, education_level=?,
+                   current_salary=?, expected_salary=?, preferred_location=?
+                 WHERE user_id=?',
+                'sssisddsi',
+                [
+                    $d['headline']           ?? null,
+                    $d['summary']            ?? null,
+                    $d['skills']             ?? null,
+                    $d['years_experience']   ?? null,
+                    $d['education_level']    ?? null,
+                    $d['current_salary']     ?? null,
+                    $d['expected_salary']    ?? null,
+                    $d['preferred_location'] ?? null,
+                    $userId,
+                ]
+            );
+        } else {
+            $this->execute(
+                'INSERT INTO seeker_profiles
+                   (user_id, headline, summary, skills, years_experience, education_level,
+                    current_salary, expected_salary, preferred_location)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                'isssisdds',
+                [
+                    $userId,
+                    $d['headline']           ?? null,
+                    $d['summary']            ?? null,
+                    $d['skills']             ?? null,
+                    $d['years_experience']   ?? null,
+                    $d['education_level']    ?? null,
+                    $d['current_salary']     ?? null,
+                    $d['expected_salary']    ?? null,
+                    $d['preferred_location'] ?? null,
+                ]
+            );
+        }
     }
 
     public function updateResume(int $userId, string $path): void {

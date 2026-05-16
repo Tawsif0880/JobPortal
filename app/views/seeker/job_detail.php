@@ -83,8 +83,8 @@ require BASE_PATH . '/app/views/layouts/header.php';
     <div class="card">
       <div class="section-h">Compensation</div>
       <div class="mono" style="font-size:22px">
-        <?php if ($job['salary_min'] || $job['salary_max']): ?>
-          ₦<?= number_format((float)$job['salary_min'] / 1e6, 1) ?>M – ₦<?= number_format((float)$job['salary_max'] / 1e6, 1) ?>M
+        <?php if ((float)$job['salary_min'] > 0 || (float)$job['salary_max'] > 0): ?>
+          ৳<?= number_format((float)$job['salary_min']) ?> – ৳<?= number_format((float)$job['salary_max']) ?>
         <?php else: ?>
           Not stated
         <?php endif; ?>

@@ -30,8 +30,8 @@ $coInit  = mb_strtoupper(mb_substr($coName ?: '?', 0, 1));
 
   <div class="row" style="margin-top:14px;justify-content:space-between;font-size:12.5px">
     <span class="mono">
-      <?php if ($j['salary_min'] || $j['salary_max']): ?>
-        ₦<?= number_format((float)$j['salary_min'] / 1e6, 1) ?>M – ₦<?= number_format((float)$j['salary_max'] / 1e6, 1) ?>M
+      <?php if ((float)$j['salary_min'] > 0 || (float)$j['salary_max'] > 0): ?>
+        ৳<?= number_format((float)$j['salary_min']) ?> – ৳<?= number_format((float)$j['salary_max']) ?>
       <?php else: ?>
         <span class="muted">Salary not stated</span>
       <?php endif; ?>

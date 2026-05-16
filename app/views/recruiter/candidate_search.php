@@ -36,7 +36,7 @@ require BASE_PATH . '/app/views/layouts/header.php';
         </select>
       </div>
       <div class="field" style="margin-bottom:10px">
-        <label>Min expected salary (₦)</label>
+        <label>Min expected salary (৳)</label>
         <input class="input" type="number" name="salary_min" id="f-salary" value="<?= htmlspecialchars($filters['salary_min'] ?? '') ?>" placeholder="e.g. 5000000">
       </div>
       <button class="btn accent" type="submit" style="width:100%"><?= ico('search') ?> Search</button>
@@ -71,7 +71,7 @@ require BASE_PATH . '/app/views/layouts/header.php';
                       <span class="pill"><?= $s['years_experience'] ?> yrs exp</span>
                     <?php endif; ?>
                     <?php if ($s['expected_salary']): ?>
-                      <span class="pill">₦<?= number_format((float)$s['expected_salary']) ?></span>
+                      <span class="pill">৳<?= number_format((float)$s['expected_salary']) ?></span>
                     <?php endif; ?>
                   </div>
                   <div style="margin-top:6px;font-size:12px;color:var(--muted);max-width:480px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">

@@ -42,6 +42,7 @@ $navMap = [
             ['icon' => 'bag',    'label' => 'Jobs',             'href' => 'recruiter/jobs'],
             ['icon' => 'search', 'label' => 'Candidate Search', 'href' => 'recruiter/search-seekers'],
             ['icon' => 'send',   'label' => 'Outreach',         'href' => 'recruiter/outreach'],
+            ['icon' => 'msg',    'label' => 'Messages',         'href' => 'recruiter/messages'],
             ['icon' => 'funnel', 'label' => 'Pipeline',         'href' => 'recruiter/pipeline'],
             ['icon' => 'chart',  'label' => 'Analytics',        'href' => 'recruiter/analytics'],
             ['icon' => 'user',   'label' => 'Profile',          'href' => 'recruiter/profile'],
@@ -102,6 +103,7 @@ $title      = $pageTitle ?? '';
               if ($item['label'] === 'Applicants') $badge = $_SESSION['badge_applicants'] ?? null;
           } elseif ($role === 'recruiter') {
               if ($item['label'] === 'Outreach') $badge = $_SESSION['badge_outreach'] ?? null;
+              if ($item['label'] === 'Messages') $badge = $_SESSION['badge_messages']  ?? null;
           } elseif ($role === 'admin') {
               if ($item['label'] === 'Complaints') $badge = $_SESSION['badge_complaints'] ?? null;
               if ($item['label'] === 'Employers')  $badge = $_SESSION['badge_approvals']  ?? null;

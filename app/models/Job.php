@@ -7,7 +7,7 @@ class Job extends Model {
             'SELECT j.*, u.name AS employer_name, ep.company_name, ep.logo_path,
                     c.name AS category_name
              FROM jobs j
-             JOIN users u ON u.id = j.employer_id
+             LEFT JOIN users u ON u.id = j.employer_id
              LEFT JOIN employer_profiles ep ON ep.user_id = j.employer_id
              LEFT JOIN categories c ON c.id = j.category_id
              WHERE j.id = ?',
@@ -20,7 +20,7 @@ class Job extends Model {
             'SELECT j.*, u.name AS employer_name, ep.company_name, ep.logo_path,
                     c.name AS category_name
              FROM jobs j
-             JOIN users u ON u.id = j.employer_id
+             LEFT JOIN users u ON u.id = j.employer_id
              LEFT JOIN employer_profiles ep ON ep.user_id = j.employer_id
              LEFT JOIN categories c ON c.id = j.category_id
              WHERE j.status = "active"
@@ -33,7 +33,7 @@ class Job extends Model {
         $sql    = 'SELECT j.*, u.name AS employer_name, ep.company_name, ep.logo_path,
                           c.name AS category_name
                    FROM jobs j
-                   JOIN users u ON u.id = j.employer_id
+                   LEFT JOIN users u ON u.id = j.employer_id
                    LEFT JOIN employer_profiles ep ON ep.user_id = j.employer_id
                    LEFT JOIN categories c ON c.id = j.category_id
                    WHERE j.status = "active"';

@@ -22,8 +22,8 @@
     results.innerHTML = jobs.map(function (j) {
       var coName  = j.company_name || j.employer_name || '';
       var coInit  = coName ? coName.charAt(0).toUpperCase() : '?';
-      var salStr  = (j.salary_min || j.salary_max)
-        ? '&#8358;' + (j.salary_min / 1e6).toFixed(1) + 'M &ndash; &#8358;' + (j.salary_max / 1e6).toFixed(1) + 'M'
+      var salStr  = (parseFloat(j.salary_min) > 0 || parseFloat(j.salary_max) > 0)
+        ? '৳' + Number(j.salary_min).toLocaleString() + ' &ndash; ৳' + Number(j.salary_max).toLocaleString()
         : '<span class="muted">Salary TBD</span>';
       var daysAgo = Math.floor((Date.now() - new Date(j.created_at).getTime()) / 86400000);
       var when    = daysAgo === 0 ? 'Today' : daysAgo + 'd ago';

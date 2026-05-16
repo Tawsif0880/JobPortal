@@ -48,7 +48,7 @@
         var pills  = '';
         if (s.preferred_location) pills += '<span class="pill">' + esc(s.preferred_location) + '</span> ';
         if (s.years_experience)   pills += '<span class="pill">' + esc(s.years_experience) + ' yrs exp</span> ';
-        if (s.expected_salary)    pills += '<span class="pill">₦' + Number(s.expected_salary).toLocaleString() + '</span>';
+        if (s.expected_salary)    pills += '<span class="pill">৳' + Number(s.expected_salary).toLocaleString() + '</span>';
         return '<div class="card">' +
           '<div class="row" style="gap:14px;justify-content:space-between">' +
             '<div class="row" style="gap:12px">' +

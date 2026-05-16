@@ -263,7 +263,15 @@ class SeekerController extends Controller {
                 if ($outreachId) {
                     $outreachModel->markResponded($outreachId, $userId);
                 }
+                if ($this->isAjax()) {
+                    $this->json(['ok' => true]);
+                    return;
+                }
                 $this->redirect('seeker/messages?with=' . $recipientId);
+                return;
+            }
+            if ($this->isAjax()) {
+                $this->json(['ok' => false, 'error' => 'Missing fields']);
                 return;
             }
         }
@@ -296,6 +304,11 @@ class SeekerController extends Controller {
                 if ($u) {
                     $activeThread = ['other_id' => $withId, 'other_name' => $u['name'], 'other_email' => $u['email']];
                 }
+            }
+
+            if ($this->isAjax()) {
+                $this->json(['messages' => $messages, 'count' => count($messages)]);
+                return;
             }
         }
 

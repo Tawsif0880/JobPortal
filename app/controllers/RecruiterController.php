@@ -145,6 +145,62 @@ class RecruiterController extends Controller {
         $this->render('recruiter/seeker_view', compact('seeker'));
     }
 
+    public function messages(): void {
+        $this->requireRole('recruiter');
+        $userId   = $_SESSION['user_id'];
+        $msgModel = new Message();
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $recipientId = (int)($_POST['recipient_id'] ?? 0);
+            $body        = trim($_POST['body'] ?? '');
+            if ($body && $recipientId) {
+                $msgModel->send($userId, $recipientId, $body);
+                if ($this->isAjax()) {
+                    $this->json(['ok' => true]);
+                    return;
+                }
+                $this->redirect('recruiter/messages?with=' . $recipientId);
+                return;
+            }
+            if ($this->isAjax()) {
+                $this->json(['ok' => false]);
+                return;
+            }
+        }
+
+        $conversations = $msgModel->conversations($userId);
+        $outreach      = (new RecruiterOutreach())->findByRecruiter($userId);
+
+        $withId       = (int)($_GET['with'] ?? 0);
+        $activeThread = null;
+        $messages     = [];
+
+        if ($withId) {
+            $msgModel->markRead($userId, $withId);
+            $messages = $msgModel->thread($userId, $withId);
+
+            foreach ($conversations as $c) {
+                if ((int)$c['other_id'] === $withId) {
+                    $activeThread = $c;
+                    break;
+                }
+            }
+            if (!$activeThread) {
+                $u = (new User())->findById($withId);
+                if ($u) {
+                    $activeThread = ['other_id' => $withId, 'other_name' => $u['name'], 'other_email' => $u['email']];
+                }
+            }
+
+            if ($this->isAjax()) {
+                $this->json(['messages' => $messages, 'count' => count($messages)]);
+                return;
+            }
+        }
+
+        $this->render('recruiter/messages', compact('conversations', 'outreach', 'activeThread', 'messages', 'withId'));
+    }
+
     public function outreach(): void {
         $this->requireRole('recruiter');
         $userId  = $_SESSION['user_id'];
